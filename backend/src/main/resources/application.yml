@@ -1,23 +1,25 @@
 spring:
+  application:
+    name: qualisure-backend
   datasource:
-    url: ${DB_URL}
-    username: ${DB_USER}
-    password: ${DB_PASSWORD}
-
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/qualisure_db}
+    username: ${QUALISURE_DB_USERNAME:postgres}
+    password: ${QUALISURE_DB_PASSWORD:}
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     open-in-view: false
-    properties:
-      hibernate:
-        format_sql: true
-
-  jackson:
-    serialization:
-      WRITE_DATES_AS_TIMESTAMPS: false
+  flyway:
+    enabled: true
 
 server:
-  port: ${PORT}
+  port: ${PORT:8080}
+
+qualisure:
+  database:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/qualisure_db}
+    username: ${QUALISURE_DB_USERNAME:postgres}
+    password: ${QUALISURE_DB_PASSWORD:}
 
 management:
   endpoints:
@@ -28,8 +30,3 @@ management:
     health:
       probes:
         enabled: true
-
-app:
-  jwt:
-    secret: ${JWT_SECRET}
-    expiration-ms: 86400000

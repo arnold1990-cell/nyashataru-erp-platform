@@ -1,31 +1,35 @@
 {
-  "name": "nyashataru-frontend",
+  "name": "qualisure-ai-frontend",
   "private": true,
-  "version": "1.0.0",
+  "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run"
   },
   "dependencies": {
-    "axios": "^1.9.0",
-    "framer-motion": "^12.12.1",
-    "lucide-react": "^0.511.0",
+    "@hookform/resolvers": "^5.9.1",
+    "@tanstack/react-query": "^5.102.8",
+    "@vitejs/plugin-react": "^6.0.1",
+    "axios": "^1.20.0",
+    "lucide-react": "^1.45.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router-dom": "^7.6.1",
-    "recharts": "^2.15.3"
+    "react-hook-form": "^7.88.0",
+    "react-router-dom": "^7.18.3",
+    "vite": "^8.0.1",
+    "zod": "^4.6.2"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.7",
-    "@vitejs/plugin-react": "^6.0.1",
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.1.0",
-    "@testing-library/user-event": "^14.5.2",
-    "tailwindcss": "^4.1.7",
-    "vite": "^8.0.1",
-    "vitest": "^2.1.9"
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.7",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "jsdom": "^30.0.1",
+    "typescript": "^5.9.2",
+    "vitest": "^5.0.0"
   }
 }

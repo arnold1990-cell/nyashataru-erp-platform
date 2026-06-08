@@ -1,49 +1,59 @@
-# NyashaTaru ERP & Website
+# QualiSure AI
 
-Modern full-stack platform for NyashaTaru Social Media Management Agency.
+Verify Before You Study
+
+QualiSure AI is being rebuilt as a global AI-powered foundation for education verification workflows. This repository currently contains only the clean starter foundation, not the full verification product.
 
 ## Stack
-- Frontend: React + Vite, Tailwind CSS, Framer Motion, Lucide React, Recharts
-- Backend: Spring Boot, PostgreSQL, Spring Security, JWT, REST APIs
+
+- Backend: Spring Boot, Java 21, Maven
+- Frontend: React, Vite, TypeScript
+- AI service: Python, FastAPI
+- Database: PostgreSQL
+- Future-ready infrastructure: pgvector, Redis, automation integrations
 
 ## Project Structure
-- `frontend/` public website + private ERP dashboard UI
-- `backend/` API, auth, RBAC, seed data, entity modules
 
-## Core Features
-- Premium dark SaaS UI (glassmorphism, neon gradients, rounded cards, responsive)
-- Public website pages: Home/About/Services/Portfolio/Pricing/Testimonials/Contact
-- Private ERP dashboard with role-based behavior for `ADMIN` and `USER`
-- JWT login/register and protected routes
-- CRUD endpoints for users, clients, projects, campaigns, posts, tasks, invoices, payments, documents, messages, testimonials, reports, notifications
-- AI assistant endpoint and dashboard/portal aggregate endpoints
+```text
+.
+├── backend/
+├── frontend/
+├── ai-service/
+├── database/
+├── docs/
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+└── README.md
+```
 
-## Default Login
-- Admin
-  - `admin@nyashataru.com`
-  - `Admin@123`
-- Client
-  - `client@nyashataru.com`
-  - `Client@123`
+## Configuration
 
-## Backend Setup
-1. Configure required env vars:
-   - `DB_URL`
-   - `DB_USER`
-   - `DB_PASSWORD`
-   - `JWT_SECRET`
-   - `PORT`
-2. Run backend:
+Copy `.env.example` to `.env` for local Docker runs and set local-only values.
+
+```env
+DB_URL=jdbc:postgresql://postgres:5432/qualisure_db
+QUALISURE_DB_USERNAME=postgres
+QUALISURE_DB_PASSWORD=replace_with_a_local_password
+BACKEND_PORT=8080
+FRONTEND_PORT=5173
+AI_SERVICE_PORT=8000
+```
+
+Do not commit `.env` or real credentials.
+
+Docker passes `QUALISURE_DB_USERNAME` and `QUALISURE_DB_PASSWORD` into the containers as `DB_USERNAME` and `DB_PASSWORD`.
+
+## Local Commands
+
+Backend:
 
 ```powershell
 cd backend
 mvn spring-boot:run
 ```
 
-Backend runs on `http://localhost:8080`.
-
-## Frontend Setup
-1. Install dependencies and run:
+Frontend:
 
 ```powershell
 cd frontend
@@ -51,101 +61,23 @@ npm install
 npm run dev
 ```
 
-2. Optional API base URL env:
-   - `VITE_API_BASE_URL=http://localhost:8080/api`
+AI service:
 
-Frontend runs on Vite default URL (usually `http://localhost:5173`).
-
-## Main API Groups
-- `/api/auth` login/register
-- `/actuator/health` health check
-- `/api/dashboard/overview` admin analytics overview
-- `/api/portal/*` client/admin portal data
-- `/api/public/*` public testimonials/contact/booking
-- `/api/clients`, `/api/projects`, `/api/campaigns`, `/api/posts`, `/api/tasks`, `/api/invoices`, `/api/payments`, `/api/documents`, `/api/messages`, `/api/reports`, `/api/notifications`, `/api/users`, `/api/testimonials`
-
-## Docker Deployment
-1. Copy `.env.example` to `.env`.
-2. Set real values for `DB_PASSWORD` and `JWT_SECRET`.
-3. Build and start from the repository root:
-
-```bash
-docker compose up -d --build
+```powershell
+cd ai-service
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn app.main:app --reload
 ```
 
-4. Check container status and logs:
+Docker:
 
-```bash
-docker compose ps
-docker compose logs -f backend
-docker compose logs -f postgres
+```powershell
+docker compose up --build
 ```
 
-The backend is exposed on `http://localhost:8080` and uses the Postgres Docker service name `postgres` in `DB_URL`.
+## Health Checks
 
-## AWS EC2 Deployment
-Use Ubuntu on EC2 and run these commands from the instance shell.
-
-### 1. Install Docker
-```bash
-sudo apt-get update
-sudo apt-get install -y ca-certificates curl gnupg
-sudo install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-sudo chmod a+r /etc/apt/keyrings/docker.gpg
-echo \
-  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
-  $(. /etc/os-release && echo \"$VERSION_CODENAME\") stable" | \
-  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-sudo apt-get update
-sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-sudo usermod -aG docker $USER
-newgrp docker
-docker --version
-docker compose version
-```
-
-### 2. Clone the repo
-```bash
-git clone <YOUR_REPOSITORY_URL>
-cd nyashataru-erp-platform
-```
-
-### 3. Create `.env`
-```bash
-cp .env.example .env
-nano .env
-```
-
-Recommended `.env` values:
-
-```env
-DB_URL=jdbc:postgresql://postgres:5432/nyashataru_erp_db
-DB_USER=postgres
-DB_PASSWORD=replace_with_a_strong_password
-JWT_SECRET=replace_with_a_secure_base64_secret
-PORT=8080
-```
-
-### 4. Start the stack
-```bash
-docker compose up -d --build
-```
-
-### 5. Check logs and health
-```bash
-docker compose ps
-docker compose logs -f backend
-curl http://localhost:8080/actuator/health
-```
-
-### 6. Access from your browser
-```text
-http://EC2_PUBLIC_IP:8080
-```
-
-## AWS Security Notes
-- Allow inbound TCP `8080` in the EC2 Security Group so the application is reachable.
-- Restrict inbound SSH `22` to your own public IP.
-- Do not expose PostgreSQL `5432` publicly unless you have a specific operational need.
-- For production beyond a single-instance setup, prefer AWS RDS PostgreSQL instead of containerized PostgreSQL on EC2.
+- Backend: `GET http://localhost:8080/api/health`
+- AI service: `GET http://localhost:8000/health`

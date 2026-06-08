@@ -1,36 +1,73 @@
+name: qualisure
+
 services:
   postgres:
     image: postgres:16
-    container_name: nyashataru-postgres
+    container_name: qualisure-postgres
     restart: unless-stopped
-    env_file:
-      - .env
-    entrypoint:
-      - /bin/bash
-      - -c
-      - export POSTGRES_DB=nyashataru_erp_db; export POSTGRES_USER=postgres; export POSTGRES_PASSWORD="$$DB_PASSWORD"; exec docker-entrypoint.sh postgres
+    environment:
+      POSTGRES_DB: qualisure_db
+      POSTGRES_USER: ${QUALISURE_DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${QUALISURE_DB_PASSWORD:-replace_with_a_local_password}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d nyashataru_erp_db"]
+      test: ["CMD-SHELL", "pg_isready -U ${QUALISURE_DB_USERNAME:-postgres} -d qualisure_db"]
       interval: 10s
       timeout: 5s
       retries: 10
       start_period: 10s
 
+  redis:
+    image: redis:7-alpine
+    container_name: qualisure-redis
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: nyashataru-backend
+    container_name: qualisure-backend
     restart: unless-stopped
     depends_on:
       postgres:
         condition: service_healthy
-    env_file:
-      - .env
+      redis:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/qualisure_db
+      QUALISURE_DB_USERNAME: ${QUALISURE_DB_USERNAME:-postgres}
+      QUALISURE_DB_PASSWORD: ${QUALISURE_DB_PASSWORD:-replace_with_a_local_password}
+      PORT: 8080
     ports:
-      - "${PORT}:8080"
+      - "${BACKEND_PORT:-8080}:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: qualisure-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      VITE_API_BASE_URL: http://localhost:${BACKEND_PORT:-8080}/api
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: qualisure-ai-service
+    restart: unless-stopped
+    ports:
+      - "${AI_SERVICE_PORT:-8000}:8000"
 
 volumes:
   postgres_data:
