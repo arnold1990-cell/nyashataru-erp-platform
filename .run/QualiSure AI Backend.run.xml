@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="QualiSure AI Backend" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <envs>
+      <env name="DB_URL" value="jdbc:postgresql://localhost:5432/qualisure_db" />
+      <env name="QUALISURE_DB_USERNAME" value="postgres" />
+      <env name="QUALISURE_DB_PASSWORD" value="replace_with_a_local_password" />
+      <env name="PORT" value="8080" />
+    </envs>
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.qualisure.QualisureAiApplication" />
+    <module name="qualisure-backend" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
