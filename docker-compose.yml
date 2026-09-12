@@ -8,7 +8,7 @@ services:
     environment:
       POSTGRES_DB: qualisure_db
       POSTGRES_USER: ${QUALISURE_DB_USERNAME:-postgres}
-      POSTGRES_PASSWORD: ${QUALISURE_DB_PASSWORD:-replace_with_a_local_password}
+      POSTGRES_PASSWORD: ${QUALISURE_DB_PASSWORD:?Set QUALISURE_DB_PASSWORD in your local environment or .env file}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -42,7 +42,7 @@ services:
     environment:
       DB_URL: jdbc:postgresql://postgres:5432/qualisure_db
       QUALISURE_DB_USERNAME: ${QUALISURE_DB_USERNAME:-postgres}
-      QUALISURE_DB_PASSWORD: ${QUALISURE_DB_PASSWORD:-replace_with_a_local_password}
+      QUALISURE_DB_PASSWORD: ${QUALISURE_DB_PASSWORD:?Set QUALISURE_DB_PASSWORD in your local environment or .env file}
       PORT: 8080
     ports:
       - "${BACKEND_PORT:-8080}:8080"

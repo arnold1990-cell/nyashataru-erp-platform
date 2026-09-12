@@ -1,4 +1,4 @@
-# QualiSure AI
+﻿# QualiSure AI
 
 Verify Before You Study
 
@@ -16,15 +16,15 @@ QualiSure AI is being rebuilt as a global AI-powered foundation for education ve
 
 ```text
 .
-├── backend/
-├── frontend/
-├── ai-service/
-├── database/
-├── docs/
-├── docker-compose.yml
-├── .env.example
-├── .gitignore
-└── README.md
+|-- backend/
+|-- frontend/
+|-- ai-service/
+|-- database/
+|-- docs/
+|-- docker-compose.yml
+|-- .env.example
+|-- .gitignore
+`-- README.md
 ```
 
 ## Configuration
@@ -34,7 +34,7 @@ Copy `.env.example` to `.env` for local Docker runs and set local-only values.
 ```env
 DB_URL=jdbc:postgresql://postgres:5432/qualisure_db
 QUALISURE_DB_USERNAME=postgres
-QUALISURE_DB_PASSWORD=replace_with_a_local_password
+QUALISURE_DB_PASSWORD=<set-local-password>
 BACKEND_PORT=8080
 FRONTEND_PORT=5173
 AI_SERVICE_PORT=8000
@@ -42,7 +42,7 @@ AI_SERVICE_PORT=8000
 
 Do not commit `.env` or real credentials.
 
-Docker passes `QUALISURE_DB_USERNAME` and `QUALISURE_DB_PASSWORD` into the containers as `DB_USERNAME` and `DB_PASSWORD`.
+The backend reads `DB_URL`, `QUALISURE_DB_USERNAME`, and `QUALISURE_DB_PASSWORD` directly.
 
 ## Local Commands
 
