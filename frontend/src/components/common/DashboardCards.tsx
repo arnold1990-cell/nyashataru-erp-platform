@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { reportService } from "../../services/reportService";
 import { useQuery } from "@tanstack/react-query";
 import { statusMeta } from "../../utils/status";
+import { useMockApi } from "../../api/apiClient";
 
 export function WhyVerifyCard() {
   const items = ["Official government and accreditation sources", "Programme-level verification", "Country-specific recognition rules", "AI-powered risk analysis", "Scholarship and agent fraud detection", "Global coverage"];
@@ -12,6 +13,15 @@ export function WhyVerifyCard() {
 }
 
 export function RecognitionTable() {
+  if (!useMockApi()) {
+    return (
+      <section className="card">
+        <div className="card-title"><h2>Recognition in Selected Countries</h2><Link to="/countries">View All Countries</Link></div>
+        <p className="muted">Run a verification to retrieve recognition requirements from the QualiSure backend.</p>
+      </section>
+    );
+  }
+
   const rows = [
     ["South Africa", "Formal Evaluation Required", "SAQA"],
     ["Botswana", "Likely Acceptable", "BQA"],
@@ -50,6 +60,10 @@ export function SubscribeCard() {
 }
 
 export function KeyInformation() {
+  if (!useMockApi()) {
+    return <section className="card key-info"><h2>Key Information</h2><p><strong>Status</strong><span>Needs Verification</span></p><p><strong>Evidence</strong><span>No institution selected</span></p></section>;
+  }
+
   return <section className="card key-info"><h2>Key Information</h2><p><strong>University Type</strong><span>Public</span></p><p><strong>Website</strong><a href="https://www.example.ac.in">example.ac.in</a></p><p><strong>Location</strong><span>New Delhi, India</span></p><p><strong>WHED ID</strong><span>IND-1234</span></p><p><strong>Last Checked</strong><span>12 Sep 2026</span></p></section>;
 }
 

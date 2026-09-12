@@ -32,7 +32,7 @@ QualiSure AI is being rebuilt as a global AI-powered foundation for education ve
 Copy `.env.example` to `.env` for local Docker runs and set local-only values.
 
 ```env
-DB_URL=jdbc:postgresql://postgres:5432/qualisure_db
+DB_URL=jdbc:postgresql://localhost:5432/qualisure_db
 QUALISURE_DB_USERNAME=postgres
 QUALISURE_DB_PASSWORD=<set-local-password>
 BACKEND_PORT=8080
